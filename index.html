@@ -8,7 +8,16 @@
 <style>body{font-family:'Noto Sans',sans-serif}.publication-title,.publication-authors{font-family:'Google Sans',sans-serif}.author-block{display:inline-block}.navbar-item.has-dropdown:focus-within .navbar-dropdown{display:block}.navbar-menu{box-shadow:none}@media(max-width:1023px){.navbar-menu:target{display:block}}@media(max-width:600px){.title.is-1.publication-title{font-size:2rem}.publication-authors.is-size-5{font-size:1.05rem!important}.hero-body,.section{padding:2rem 1.25rem}}img{max-width:100%}</style>
 <link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro">
 <script defer src="./static/js/index.js"></script>
-</head><body>
+<style>
+.hero.is-light{isolation:isolate}
+.hero.is-light figure img{mix-blend-mode:multiply}
+.results figure{margin:0}
+.results figcaption{margin:1rem auto 0;max-width:34em}
+.results img{display:block}
+.results h3{margin:0 0 1rem}
+.results .columns{margin-bottom:2rem}
+.results .latency{max-width:600px;margin:0 auto}
+</style></head><body>
 <nav class="navbar" aria-label="main navigation"><div class="navbar-brand"><a class="navbar-burger" href="#research" aria-label="More Research"><span></span><span></span><span></span></a></div>
 <div class="navbar-menu" id="research"><div class="navbar-start" style="flex-grow:1;justify-content:center">
 <a class="navbar-item" href="https://chutoutian.github.io/" aria-label="Home"><span class="icon"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 7 8 0l8 7-1 1.3L8 2.5 1 8.3zM2.5 8 8 3.5 13.5 8v7h-4v-4h-3v4h-4z"/></svg></span></a>
@@ -46,9 +55,13 @@
 <img alt="Bitrate reduction versus head speed" width="1600" height="1132" style="width:100%;height:auto" src="./static/images/reduction_steps.png">
 </div></figure>
 </div></div></div></div></section>
-<section class="section"><div class="container">
-<h2 class="title is-3 has-text-centered">Evaluation Results</h2>
-<div class="content has-text-centered"><div class="columns is-multiline"><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 1, motion trace 1" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_3_m0_u1_bitrate_by_connection.png"><div>Motion trace #1, App #1</div></div><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 1, motion trace 2" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_3_m1_u0_bitrate_by_connection.png"><div>Motion trace #2, App #1</div></div><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 2, motion trace 1" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_4_m0_u1_bitrate_by_connection.png"><div>Motion trace #1, App #2</div></div><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 2, motion trace 2" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_4_m1_u0_bitrate_by_connection.png"><div>Motion trace #2, App #2</div></div></div><p>Bandwidth consumption under different network conditions</p></div>
-<div class="columns is-vcentered has-text-centered"><div class="column"><img alt="Study 1: Pairwise quality comparison" width="1600" height="607" style="width:100%;height:auto" src="./static/images/user_study_quality_difference.png"><img alt="Study 2: Bias-controlled quality comparison" width="1600" height="595" style="width:100%;height:auto" src="./static/images/user_study_results.png"><p class="mt-3">User study results</p></div><div class="column"><img alt="End-to-end latency breakdown" width="1600" height="671" style="width:100%;height:auto" src="./static/images/latency_comparison.png"><p class="mt-3">End-to-end latency breakdown</p></div></div>
-</div></section>
+<section class="section results"><div class="container has-text-centered">
+<h2 class="title is-3">Evaluation Results</h2>
+<div class="columns is-multiline"><div class="column is-half-tablet is-one-quarter-desktop"><figure><h3 class="title is-5">App 1 · Motion trace 1</h3><img alt="App 1, motion trace 1" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_3_m0_u1_bitrate_by_connection.png"><figcaption>MARS saved about 10% of bandwidth on 5G, with little change on 4G.</figcaption></figure></div>
+<div class="column is-half-tablet is-one-quarter-desktop"><figure><h3 class="title is-5">App 1 · Motion trace 2</h3><img alt="App 1, motion trace 2" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_3_m1_u0_bitrate_by_connection.png"><figcaption>Faster head turns increased bandwidth savings to about 19% on 5G.</figcaption></figure></div>
+<div class="column is-half-tablet is-one-quarter-desktop"><figure><h3 class="title is-5">App 2 · Motion trace 1</h3><img alt="App 2, motion trace 1" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_4_m0_u1_bitrate_by_connection.png"><figcaption>With richer textures, 5G savings fell slightly from 10% in App 1 to 9% in App 2.</figcaption></figure></div>
+<div class="column is-half-tablet is-one-quarter-desktop"><figure><h3 class="title is-5">App 2 · Motion trace 2</h3><img alt="App 2, motion trace 2" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_4_m1_u0_bitrate_by_connection.png"><figcaption>On 5G, MARS reduced the average bitrate from 92.5 to 72.7 Mbps.</figcaption></figure></div>
+</div><div class="columns is-multiline"><div class="column is-half"><figure><h3 class="title is-5">Study 1 · Visual quality</h3><img alt="Study 1: Pairwise quality comparison" width="1600" height="607" style="width:100%;height:auto" src="./static/images/user_study_quality_difference.png"><figcaption>Of 14 viewers, eight preferred MARS or saw no difference. None reported a large difference.</figcaption></figure></div>
+<div class="column is-half"><figure><h3 class="title is-5">Study 2 · Control comparison</h3><img alt="Study 2: Bias-controlled quality comparison" width="1600" height="595" style="width:100%;height:auto" src="./static/images/user_study_results.png"><figcaption>53% noticed a difference between MARS and Fixed, compared with 47% when both streams used Fixed.</figcaption></figure></div>
+</div><div class="latency"><figure><h3 class="title is-5">End-to-end latency</h3><img alt="End-to-end latency breakdown" width="1600" height="671" style="width:100%;height:auto" src="./static/images/latency_comparison.png"><figcaption>Rendering, headset queueing and display synchronization accounted for most of the delay in both systems.</figcaption></figure></div></div></section>
 </body></html>
