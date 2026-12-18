@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARS · Motion-Aware ABR for Real-Time VR</title>
+<meta name="description" content="MARS uses head motion and motion-to-photon latency to adapt bitrate in real-time VR streaming.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182844;font:17px/1.6 system-ui,sans-serif}a{color:#205ba6;text-decoration:none}a:hover{text-decoration:underline}nav,main,footer{width:min(94%,990px);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:20px 0;font-size:14px}nav{border-bottom:1px solid #dde5ed}nav b{font-size:18px;letter-spacing:3px}nav div{display:flex;gap:18px}header{text-align:center;padding:52px 0 30px}h1{font-size:clamp(30px,4.3vw,49px);line-height:1.14;letter-spacing:-.04em;margin:0 auto 20px;max-width:950px}em{font-style:normal;color:#c74a23}header p{max-width:700px;margin:auto;color:#50617a;font-size:19px}section{max-width:820px;margin:50px auto}h2{text-align:center;letter-spacing:-.03em;font-size:31px;margin:0 0 18px}figure{margin:0;background:#101f39;color:white;border-radius:20px;padding:clamp(15px,3vw,32px)}svg{width:100%;display:block}svg text{fill:#d9e5fc;font:17px system-ui}input{width:100%;accent-color:#ff9167;cursor:pointer;margin:8px 0 14px}button{cursor:pointer;background:white;color:#172944;border:none;border-radius:20px;font:600 14px system-ui;padding:8px 18px}figcaption,small{font-size:14px;color:#bacbe4}output{font-weight:650;color:#ffa47e;font-variant-numeric:tabular-nums}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.steps div{border-top:2px solid #dce5ef;padding:15px 0}.steps b{display:block;margin-bottom:8px}strong{color:#bd421b;font-size:31px;display:block}footer{border-top:1px solid #dde5ed}#demo{scroll-margin:20px}@media(max-width:650px){.steps{grid-template-columns:1fr;gap:5px}section{margin:36px 10px}nav div{gap:10px}header{padding:36px 5px 24px}header p{font-size:16px}svg text{font-size:23px}.row{font-size:14px}}
+</style>
+</head>
+<body>
+<nav><b>MARS</b><div><a href="#abstract">Abstract</a><a href="#demo">Demo</a><a href="#results">Results</a><a href="https://chutoutian.github.io/trinity.github.io/">Trinity ↗</a></div></nav>
+<main>
+<header><h1><em>MARS:</em> Streaming How You Move<br>with Motion-Aware ABR for Real-Time VR</h1>
+<p>During a fast head turn, fine detail is harder to see. MARS uses that brief window to send fewer bits and restores detail as the viewer slows down.</p></header>
+<figure id="demo">
+<div class="row"><b>One head turn</b><small>Interactive illustration · 1 second</small></div>
+<svg viewBox="0 0 820 260" role="img" aria-label="Head speed rises and falls during a turn. The illustrative bitrate drops from 60 to 30 megabits per second and recovers as the head slows.">
+<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#6bdcd6" stop-opacity=".32"/><stop offset="1" stop-color="#6bdcd6" stop-opacity="0"/></linearGradient></defs>
+<path d="M190 110H790M190 154H790M190 224H790" stroke="#40516a" stroke-dasharray="5 6"/>
+<text x="0" y="73">Head speed</text><text x="0" y="195">Bitrate</text><text x="140" y="162">60</text><text x="140" y="232">30</text>
+<path id="fill" fill="url(#fade)"/><g fill="none" stroke-width="4"><path id="speed" stroke="#6bdcd6"/><path id="rate" stroke="#ff9469"/></g>
+<g id="cursor"><path stroke="white" stroke-opacity=".65" d="M0 12V240"/><circle id="top" r="7" fill="#6bdcd6"/><circle id="bottom" r="7" fill="#ff9469"/></g>
+</svg>
+<label for="time" class="row"><span>Scrub through the turn</span><output id="value">500 ms · 30 Mbps</output></label>
+<input type="range" id="time" min="0" max="1000" value="500">
+<div class="row"><button id="play" type="button">Play slowly</button><figcaption>Illustrative curves based on the paper’s 60 to 30 Mbps example.</figcaption></div>
+</figure>
+<section id="abstract"><h2>Abstract</h2>
+<p>Streaming only the visible viewport saves bandwidth in wireless VR. MARS also considers when a viewer can perceive fine detail. It predicts how the head will be moving when a frame reaches the display, then adjusts the encoder’s bitrate to match that motion. This timing matters because a frame encoded during a fast turn may arrive after the viewer has stopped.</p>
+<p>We implemented MARS in <a href="https://github.com/alvr-org/ALVR">ALVR</a> without changing the game engine. In end-to-end emulation, MARS used 10–19% less bandwidth than a fixed-bitrate baseline. We also evaluated visual quality in two user studies.</p></section>
+<section><h2>How MARS works</h2><div class="steps">
+<div><b>01 · Track motion</b>The server uses headset tracking samples to estimate angular speed and acceleration.</div>
+<div><b>02 · Predict display time</b>Measured motion-to-photon latency tells the controller how far ahead to predict the viewer’s motion.</div>
+<div><b>03 · Adjust bitrate</b>The encoder spends fewer bits during fast motion and returns toward the original bitrate as the turn ends.</div></div></section>
+<section id="results"><h2>Evaluation results</h2><div class="steps">
+<div><strong>10–19%</strong>Bandwidth saved relative to fixed bitrate in the streaming experiments.</div>
+<div><strong>14 viewers</strong>Participants in the first study compared the visual quality of two streaming sessions.</div>
+<div><strong>17 viewers</strong>Participants in the second study reported whether they noticed any difference.</div></div>
+<p>In the second study, 53% reported a difference between MARS and fixed bitrate. Even when both sessions used identical fixed-bitrate settings, 47% reported a difference. The six-percentage-point gap shows why the control condition matters when interpreting these judgments.</p></section>
+</main><footer><a href="https://chutoutian.github.io/">Lingzhi Zhao ↗</a><a href="https://chutoutian.github.io/trinity.github.io/">Related research · Trinity ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),slider=el('time'),btn=el('play');
+const motion=t=>Math.sin(Math.PI*Math.max(0,Math.min(1,(t-130)/740)))**2;
+function curve(base,scale){return Array.from({length:201},(_,i)=>(i?'L':'M')+(190+i*3)+' '+(base+scale*motion(i*5))).join(' ')}
+el('speed').setAttribute('d',curve(110,-85));
+el('fill').setAttribute('d',curve(110,-85)+'Z');
+el('rate').setAttribute('d',curve(154,70));
+function draw(){const t=+slider.value,m=motion(t);el('cursor').setAttribute('transform','translate('+(190+.6*t)+' 0)');el('top').setAttribute('cy',110-85*m);el('bottom').setAttribute('cy',154+70*m);el('value').textContent=t+' ms · '+Math.round(60-30*m)+' Mbps'}
+let frame;
+function stop(){cancelAnimationFrame(frame);frame=null;btn.textContent='Play slowly'}
+slider.oninput=()=>{stop();draw()};
+btn.onclick=()=>{if(frame)return stop();const start=performance.now();btn.textContent='Pause';function tick(now){slider.value=(now-start)/5;draw();if(+slider.value<1000)frame=requestAnimationFrame(tick);else stop()}frame=requestAnimationFrame(tick)};
+draw()
+</script>
+</body></html>
