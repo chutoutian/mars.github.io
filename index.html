@@ -25,13 +25,27 @@
 <section class="section"><div class="container is-max-desktop"><div class="columns is-centered has-text-centered"><div class="column is-four-fifths">
 <h2 class="title is-3">Abstract</h2>
 <div class="content has-text-justified"><p>During fast head turns, viewers are less sensitive to fine visual detail. MARS predicts head motion at display time and adjusts the streaming bitrate to reduce bandwidth use during a turn and restore detail as the viewer slows down. We implemented MARS in ALVR and evaluated it with 31 participants. In streaming experiments, MARS reduced bandwidth consumption by 10–19% compared with a fixed-bitrate baseline.</p></div>
-<img alt="Bitrate adaptation during a head turn" width="1600" height="722" style="width:100%;height:auto" src="./static/images/concept_4.png">
 </div></div></div></section>
-<section class="hero is-light"><div class="hero-body"><div class="container">
-<h2 class="title is-3 has-text-centered">System Overview</h2>
-<div class="columns is-vcentered has-text-centered"><div class="column"><img alt="Motion and bitrate misalignment" width="1600" height="774" style="width:100%;height:auto" src="./static/images/challenges_2.png"><p class="mt-3">Motion and bitrate misalignment</p></div><div class="column"><img alt="MARS streaming pipeline" width="1600" height="527" style="width:100%;height:auto" src="./static/images/system_overview.png"><p class="mt-3">MARS streaming pipeline</p></div></div>
-<div class="columns is-vcentered has-text-centered"><div class="column"><img alt="Head motion state transitions" width="1600" height="834" style="width:100%;height:auto" src="./static/images/FSM.png"><p class="mt-3">Head motion state transitions</p></div><div class="column"><div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px"><img alt="Perceptual quality versus bitrate" width="1600" height="1191" style="width:100%;height:auto" src="./static/images/ppsnr_vs_bitrate_demo.png"><img alt="Bitrate reduction versus head speed" width="1600" height="1132" style="width:100%;height:auto" src="./static/images/reduction_steps.png"></div><p class="mt-3">Perceptually guided bitrate adaptation</p></div></div>
-</div></div></section>
+<section class="hero is-light"><div class="hero-body"><div class="container is-max-desktop">
+<div class="columns is-centered has-text-centered"><div class="column is-four-fifths">
+<h2 class="title is-3">MARS Design</h2>
+<figure style="max-width:640px;margin:0 auto 3rem">
+<figcaption class="content">
+<h3 class="title is-5">Kinematics-based synchronization</h3>
+<p>MARS uses head speed and acceleration to predict the motion phase when a frame reaches the display, so the encoder can adjust the bitrate in advance.</p>
+</figcaption>
+<img alt="Head motion state transitions" width="1600" height="834" style="width:100%;height:auto" src="./static/images/FSM.png">
+</figure>
+<figure style="max-width:640px;margin:0 auto">
+<figcaption class="content">
+<h3 class="title is-5">Perceptually guided rate adaptation</h3>
+<p>MARS combines two profiles to choose a bitrate reduction based on head speed and the visual quality at the current bitrate.</p>
+</figcaption>
+<div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px">
+<img alt="Perceptual quality versus bitrate" width="1600" height="1191" style="width:100%;height:auto" src="./static/images/ppsnr_vs_bitrate_demo.png">
+<img alt="Bitrate reduction versus head speed" width="1600" height="1132" style="width:100%;height:auto" src="./static/images/reduction_steps.png">
+</div></figure>
+</div></div></div></div></section>
 <section class="section"><div class="container">
 <h2 class="title is-3 has-text-centered">Evaluation Results</h2>
 <div class="content has-text-centered"><div class="columns is-multiline"><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 1, motion trace 1" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_3_m0_u1_bitrate_by_connection.png"><div>Motion trace #1, App #1</div></div><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 1, motion trace 2" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_3_m1_u0_bitrate_by_connection.png"><div>Motion trace #2, App #1</div></div><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 2, motion trace 1" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_4_m0_u1_bitrate_by_connection.png"><div>Motion trace #1, App #2</div></div><div class="column is-half-tablet is-one-quarter-desktop"><img alt="App 2, motion trace 2" width="1601" height="942" style="width:100%;height:auto" src="./static/images/video_4_m1_u0_bitrate_by_connection.png"><div>Motion trace #2, App #2</div></div></div><p>Bandwidth consumption under different network conditions</p></div>
